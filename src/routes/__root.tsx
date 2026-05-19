@@ -1,12 +1,17 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import type { QueryClient } from '@tanstack/react-query'
+import { HeadContent, Link, Scripts, createRootRouteWithContext } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
-import { ColorSchemeScript, MantineProvider, mantineHtmlProps } from '@mantine/core'
+import { ColorSchemeScript, Group, MantineProvider, mantineHtmlProps } from '@mantine/core'
 
 import '@mantine/core/styles.css'
 import appCss from '../styles.css?url'
 
-export const Route = createRootRoute({
+interface RouterContext {
+  queryClient: QueryClient
+}
+
+export const Route = createRootRouteWithContext<RouterContext>()({
   head: () => ({
     meta: [
       {
@@ -39,6 +44,20 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <MantineProvider>
+          <Group
+            gap="md"
+            p="md"
+            style={{
+              borderBottom: '1px solid var(--mantine-color-gray-3)',
+            }}
+          >
+            <Link to="/" activeProps={{ style: { fontWeight: 600 } }}>
+              Home
+            </Link>
+            <Link to="/sources" activeProps={{ style: { fontWeight: 600 } }}>
+              Sources
+            </Link>
+          </Group>
           {children}
         </MantineProvider>
         <TanStackDevtools
